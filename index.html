@@ -65,6 +65,27 @@
   .shots figcaption{color:var(--dust);font-size:.92rem;margin-top:.4rem}
   footer{border-top:2px solid var(--edge);margin-top:3.2rem;padding-top:1.3rem;color:var(--dust);font-size:.95rem;text-align:center}
   a{color:var(--green-hi)}
+
+  .toggle{display:flex;max-width:34rem;margin:1.8rem auto 0;border:2px solid var(--edge);background:var(--steel)}
+  .toggle button{flex:1;background:transparent;border:0;color:var(--dust);padding:1rem .5rem;cursor:pointer;font-family:"Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:1.25rem;font-weight:800}
+  .toggle button small{display:block;font-size:.85rem;letter-spacing:.08em;color:inherit;opacity:.85}
+  .toggle button.active{background:var(--green);color:#0c170a}
+  .toggle button.active.pro{background:var(--plate);color:var(--green-hi);box-shadow:inset 0 0 0 2px var(--green)}
+  .panel{border:2px solid var(--edge);border-top:0;background:linear-gradient(180deg,var(--plate),var(--steel));padding:1.2rem 1.4rem;max-width:44rem;margin:0 auto}
+  .panel h3{margin:.2rem 0 .6rem;font-family:"Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:1.4rem}
+  .panel .price{color:var(--green-hi);font-weight:800}
+  .feat{list-style:none;margin:.6rem 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1.4rem}
+  .feat li{padding-left:1.5rem;position:relative}
+  .feat li::before{content:"✓";position:absolute;left:0;color:var(--green-hi);font-weight:900}
+  @media(max-width:640px){.feat{grid-template-columns:1fr}.store{min-width:8.5rem;flex:1 1 8.5rem}.shots figure{flex:1 1 100%;max-width:100%}body{overflow-x:hidden}}
+  .getapp{text-align:center;border:2px solid var(--green);background:linear-gradient(180deg,#1c2a1a,var(--steel));padding:1.6rem 1.2rem;margin:2.2rem 0}
+  .getapp h2{margin:0 0 .4rem}.getapp h2::before{content:""}
+  .stores{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.1rem}
+  .store{display:flex;flex-direction:column;align-items:center;min-width:10.5rem;padding:.8rem 1rem;text-decoration:none;border:2px solid var(--edge);background:#000;color:var(--chalk)}
+  .store b{font-size:1.1rem}.store small{color:var(--dust);text-transform:uppercase;letter-spacing:.1em;font-size:.7rem}
+  .store.live{border-color:var(--green)}
+  .store.soon{opacity:.45;cursor:default}
+  .sticky{position:sticky;bottom:0;background:rgba(16,17,20,.96);border-top:2px solid var(--green);padding:.7rem;text-align:center;z-index:5}
 </style>
 </head>
 <body>
@@ -97,24 +118,60 @@
   <p class="lede">I'm Bryan Hammons. I've been training for 2 years in my garage gym, and Iron Log is the workout log I built for myself — and for anyone whose schedule doesn't care about their workout. Shift workers, military, railroaders, truck drivers. If your time is limited and your hours are strange, train when you can, where you can. Log it fast, see your rest timer across the room, and get back under the bar.</p>
   <p>No account. No subscription. It works offline and your data never leaves your device.</p>
 
-  <div class="buttons">
-    <a class="btn btn-free" href="https://behammons.itch.io/iron-log">Get It Free</a>
-    <a class="btn btn-pro" href="https://behammons.itch.io/iron-log-pro">Pro — $2.99</a>
+  <div class="toggle" role="tablist" aria-label="Free or Pro">
+    <button id="tab-free" class="active" onclick="showTab('free')">Free<small>$0 forever</small></button>
+    <button id="tab-pro" class="pro" onclick="showTab('pro')">Pro<small>$2.99 one time</small></button>
   </div>
+  <section class="panel" id="panel-free">
+    <h3>Iron Log Free — <span class="price">$0</span></h3>
+    <ul class="feat">
+      <li>Bench, squat, deadlift, overhead</li>
+      <li>Rest timer you can see across the room — pause it, set your default</li>
+      <li>Clone your last set in one tap</li>
+      <li>Click any exercise name to rename it</li>
+      <li>Share a workout by link — one tap imports it</li>
+      <li>PRs for the four main lifts</li>
+      <li>Works fully offline, no account</li>
+      <li>Your data never leaves your device</li>
+    </ul>
+  </section>
+  <section class="panel" id="panel-pro" hidden>
+    <h3>Iron Log Pro — <span class="price">$2.00</span> <s style="color:var(--dust)">$2.99</s></h3>
+    <p style="margin:.2rem 0 .6rem;color:var(--dust)">Winter Sale through January 5. One payment, not a subscription.</p>
+    <p style="margin:.2rem 0"><b>Everything in Free, plus:</b></p>
+    <ul class="feat">
+      <li>Custom workout builder — any exercise</li>
+      <li>Bryan's 4-Day A/B/C/D preloaded, weights blank for safety</li>
+      <li>PRs for every exercise</li>
+      <li>Themes — green, original, blue, red</li>
+      <li>Export to AI (ChatGPT, Gemini, Claude)</li>
+      <li>Alarm sounds + volume</li>
+      <li>Movable timer, desktop pop-out timer</li>
+      <li>Your Free workouts import themselves — zero touch</li>
+    </ul>
+  </section>
+  <script>
+  function showTab(t){
+    document.getElementById('panel-free').hidden = t!=='free';
+    document.getElementById('panel-pro').hidden = t!=='pro';
+    document.getElementById('tab-free').classList.toggle('active',t==='free');
+    document.getElementById('tab-pro').classList.toggle('active',t==='pro');
+  }
+  if(location.hash==='#pro') showTab('pro');
+  </script>
 
-  <ul class="plates">
-    <li>Rest timer you can see across the room<span>Big numbers. No squinting between sets.</span></li>
-    <li>PRs tracked<span>Bench, squat, deadlift, overhead — every exercise in Pro.</span></li>
-    <li>Works fully offline<span>Garage, basement, hotel gym. Doesn't matter.</span></li>
-    <li>Your data stays yours<span>Stored only on your device. Nothing uploaded.</span></li>
-    <li>Android · Windows · Mac<span>Phone in the gym, desktop at home.</span></li>
-    <li>Share a workout by link<span>Send your plan to a training partner — one tap imports it. Weights only if you say so.</span></li>
-    <li>Free stays free<span>Pro is one payment, not a subscription.</span></li>
-  </ul>
-
-  <p>Pro adds themes, a custom workout builder, PRs for every exercise, Export to AI, and my 4-Day A/B/C/D preloaded — exercises, sets, reps and rest times included. Weights intentionally left blank for safety: fill in loads that fit you, not a 56-year-old's.</p>
-
-  <p>New: click any exercise name to rename it right in the workout. And coming with the App Store release, an optional iCloud Sync switch for iPhone and iPad — off by default, syncs through your own iCloud, still no account with us.</p>
+  <div class="getapp">
+    <h2>Get the app here</h2>
+    <p style="margin:0;color:var(--dust)">Android · Windows · Mac today. More stores on the way.</p>
+    <div class="stores">
+      <a class="store live" href="https://behammons.itch.io/iron-log"><small>Download free on</small><b>itch.io — Free</b></a>
+      <a class="store live" href="https://behammons.itch.io/iron-log-pro"><small>Get Pro on</small><b>itch.io — Pro $2.00</b></a>
+      <span class="store soon"><small>Coming soon</small><b> App Store</b></span>
+      <span class="store soon"><small>Coming soon</small><b>⊞ Microsoft Store</b></span>
+      <span class="store soon"><small>Coming soon</small><b>▶ Google Play</b></span>
+      <span class="store soon"><small>Coming soon</small><b>Galaxy Store</b></span>
+    </div>
+  </div>
 
   <h2>Screenshots</h2>
   <div class="shots">
@@ -157,5 +214,6 @@
     <p>© Bryan Hammons · <a href="mailto:support@hammons.app">support@hammons.app</a> · <a href="/privacy/">Privacy Policy</a></p>
   </footer>
 </main>
+<div class="sticky"><a class="btn btn-free" href="https://behammons.itch.io/iron-log">Get Iron Log Free</a></div>
 </body>
 </html>
