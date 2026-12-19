@@ -52,6 +52,11 @@
      box-shadow:0 10px 30px rgba(0,0,0,.55)}
   .frame.short{aspect-ratio:9/16;max-width:21rem}
   .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .frame video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+  .frame.phone{aspect-ratio:9/16;max-width:24rem;margin:0 auto}
+  .vchoose{display:flex;max-width:34rem;margin:0 auto 1rem;border:2px solid var(--edge);background:var(--steel)}
+  .vchoose button{flex:1;background:transparent;border:0;color:var(--dust);padding:1rem .5rem;cursor:pointer;font-family:"Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:1.25rem;font-weight:800}
+  .vchoose button.active{background:var(--green);color:#0c170a}
   .shorts{display:flex;flex-wrap:wrap;gap:1.75rem}
   .prs{display:flex;flex-wrap:wrap;gap:.85rem;margin:1.2rem 0}
   .pr{background:radial-gradient(circle at 50% 42%,#2b2f37 0 34%,#1d2026 35% 62%,#14161a 63%);
@@ -192,8 +197,23 @@
   <h2>See it in use</h2>
   <div class="video">
     <p>How Iron Log works</p>
-    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/cs_NKzL1oG0" title="Iron Log how-to video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="vchoose" role="tablist" aria-label="Watch on phone or desktop">
+      <button id="vbtn-phone" onclick="showVideo('phone')">Watch on phone</button>
+      <button id="vbtn-desktop" onclick="showVideo('desktop')">Watch on desktop</button>
+    </div>
+    <div class="frame phone" id="vframe-phone" hidden><video controls preload="metadata" playsinline src="mobile.mp4"></video></div>
+    <div class="frame" id="vframe-desktop" hidden><video controls preload="metadata" playsinline src="desktop.mp4"></video></div>
   </div>
+  <script>
+  function showVideo(which){
+    document.getElementById('vframe-phone').hidden = which!=='phone';
+    document.getElementById('vframe-desktop').hidden = which!=='desktop';
+    document.getElementById('vbtn-phone').classList.toggle('active',which==='phone');
+    document.getElementById('vbtn-desktop').classList.toggle('active',which==='desktop');
+    document.querySelectorAll('.video video').forEach(function(v){v.pause()});
+  }
+  showVideo(window.innerWidth<=700 ? 'phone' : 'desktop');
+  </script>
 
   <h2>From the garage</h2>
   <div class="shorts">
