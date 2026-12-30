@@ -181,9 +181,12 @@
 
   <h2>Screenshots</h2>
   <div class="shots">
-    <figure><img src="https://img.itch.zone/aW1hZ2UvNTU4NDkyNS8zNDE5OTY2MC5qcGc=/original/8QvP24.jpg" alt="Iron Log Pro Plan tab with Share buttons on Bryan's 4-Day plans" loading="lazy"><figcaption>Pro plans, each with a Share button</figcaption></figure>
-    <figure><img src="https://img.itch.zone/aW1hZ2UvNTU0OTIwNS8zNDE5OTYwNi5qcGc=/original/VIHpIS.jpg" alt="Share / Import Workout card on the Backup tab" loading="lazy"><figcaption>Share or import a workout by link</figcaption></figure>
-    <figure><img src="https://img.itch.zone/aW1hZ2UvNTU0OTIwNS8zNDE5OTYwMS5qcGc=/original/4ww%2FZR.jpg" alt="Imported workout loaded in Iron Log with weights blank" loading="lazy"><figcaption>An imported workout, weights blank for you to fill in</figcaption></figure>
+    <figure><img src="shots/01-log.jpg" alt="Ultimate Iron Log log screen" loading="lazy"><figcaption>Log sets fast</figcaption></figure>
+    <figure><img src="shots/02-plan.jpg" alt="Ultimate Iron Log plan screen" loading="lazy"><figcaption>Plans, ready to go</figcaption></figure>
+    <figure><img src="shots/03-history.jpg" alt="Ultimate Iron Log history screen" loading="lazy"><figcaption>Your history</figcaption></figure>
+    <figure><img src="shots/04-stats.jpg" alt="Ultimate Iron Log stats screen" loading="lazy"><figcaption>PRs from your history</figcaption></figure>
+    <figure><img src="shots/05-unlock-pro.jpg" alt="Ultimate Iron Log Pro unlock screen" loading="lazy"><figcaption>Pro, one payment</figcaption></figure>
+    <figure><img src="shots/06-exercises.jpg" alt="Ultimate Iron Log exercises screen" loading="lazy"><figcaption>Exercise library</figcaption></figure>
   </div>
 
   <h2>The numbers</h2>
@@ -197,23 +200,31 @@
 
   <h2>See it in use</h2>
   <div class="video">
-    <p>How Iron Log works</p>
-    <div class="vchoose" role="tablist" aria-label="Watch on phone or desktop">
-      <button id="vbtn-phone" onclick="showVideo('phone')">Watch on phone</button>
-      <button id="vbtn-desktop" onclick="showVideo('desktop')">Watch on desktop</button>
+    <div class="vchoose" role="tablist" aria-label="Choose video">
+      <button id="vbtn-app" onclick="showVideo('app')">How Iron Log works</button>
+      <button id="vbtn-deadlift" onclick="showVideo('deadlift')">225 → 300 → 325</button>
     </div>
-    <div class="frame phone" id="vframe-phone" hidden><video controls preload="metadata" playsinline src="mobile.mp4"></video></div>
-    <div class="frame" id="vframe-desktop" hidden><video controls preload="metadata" playsinline src="desktop.mp4"></video></div>
+    <div class="frame" id="vframe"><video id="vplayer" controls autoplay muted playsinline preload="metadata"></video></div>
   </div>
   <script>
+  var vids={
+    app:{phone:'mobile.mp4',desktop:'desktop.mp4',next:'deadlift'},
+    deadlift:{phone:'deadlift-mobile.mp4',desktop:'deadlift-desktop.mp4',next:'app'}
+  };
+  var vcur='app';
   function showVideo(which){
-    document.getElementById('vframe-phone').hidden = which!=='phone';
-    document.getElementById('vframe-desktop').hidden = which!=='desktop';
-    document.getElementById('vbtn-phone').classList.toggle('active',which==='phone');
-    document.getElementById('vbtn-desktop').classList.toggle('active',which==='desktop');
-    document.querySelectorAll('.video video').forEach(function(v){v.pause()});
+    vcur=which;
+    var phone=window.innerWidth<=700;
+    var frame=document.getElementById('vframe');
+    var player=document.getElementById('vplayer');
+    frame.classList.toggle('phone',phone);
+    document.getElementById('vbtn-app').classList.toggle('active',which==='app');
+    document.getElementById('vbtn-deadlift').classList.toggle('active',which==='deadlift');
+    player.src=phone?vids[which].phone:vids[which].desktop;
+    player.play().catch(function(){});
   }
-  showVideo(window.innerWidth<=700 ? 'phone' : 'desktop');
+  document.getElementById('vplayer').addEventListener('ended',function(){showVideo(vids[vcur].next)});
+  showVideo('app');
   </script>
 
   <h2>From the garage</h2>
